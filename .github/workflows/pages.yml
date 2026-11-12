@@ -1,0 +1,50 @@
+name: Publish legacy SHKG redirects
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'soilwise-he/soil-health' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out redirect files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Require the consolidated site before replacing the legacy site
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://soilwise-he.github.io/soil-health-knowledge-graph/ --output /dev/null
+          curl --fail --silent --show-error --location --retry 3 https://soilwise-he.github.io/soil-health-knowledge-graph/ontology.ttl --output /dev/null
+      - name: Stage static redirects
+        run: |
+          mkdir public
+          cp index.html public/index.html
+          cp index.html public/index-en.html
+          cp index.html public/404.html
+          touch public/.nojekyll
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Upload redirect site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: public
+      - name: Deploy redirects
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

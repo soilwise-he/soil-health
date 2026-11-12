@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soil Health Knowledge Graph — moved</title>
+  <link rel="canonical" href="https://soilwise-he.github.io/soil-health-knowledge-graph/">
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=https://soilwise-he.github.io/soil-health-knowledge-graph/">
+  </noscript>
+</head>
+<body>
+  <main>
+    <h1>Soil Health Knowledge Graph</h1>
+    <p>The documentation has moved. <a id="destination" href="https://soilwise-he.github.io/soil-health-knowledge-graph/">Continue to the documentation</a>.</p>
+  </main>
+  <script>
+    const target = new URL("https://soilwise-he.github.io/soil-health-knowledge-graph/");
+    const legacyRoot = "/soil-health";
+    let suffix = location.pathname.startsWith(legacyRoot + "/")
+      ? location.pathname.slice(legacyRoot.length + 1)
+      : "";
+    if (suffix === "index.html" || suffix === "index-en.html") suffix = "";
+    if (suffix === "ontology.xml") suffix = "ontology.owl";
+    target.pathname += suffix;
+    target.search = location.search;
+    target.hash = location.hash;
+    document.getElementById("destination").href = target.href;
+    location.replace(target.href);
+  </script>
+</body>
+</html>
